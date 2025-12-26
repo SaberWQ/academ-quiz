@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AcademQuiz - Академічна доброчесність{% endblock %}</title>
+    <style>
+        /* 🎨 ДИЗАЙН-СИСТЕМА НА БАЗІ CANVA */
+        :root {
+            /* Кольори з дизайну */
+            --primary-blue: #2563eb;
+            --primary-blue-dark: #1e40af;
+            --gradient-start: #93c5fd;
+            --gradient-end: #c7d2fe;
+            --accent-gold: #fbbf24;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            
+            /* Типографія */
+            --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --font-heading: 'Segoe UI', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* 📐 LAYOUT COMPONENTS */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .container-narrow {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 🧭 HEADER / NAVIGATION */
+        .header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-blue);
+            background: var(--bg-light);
+        }
+
+        .nav-link.active {
+            color: var(--primary-blue);
+            background: var(--bg-light);
+        }
+
+        /* 🎯 BUTTONS */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark));
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: var(--white);
+        }
+
+        /* 📦 CARDS */
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* 🏠 HERO SECTION */
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--white);
+            padding: 8px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 1rem;
+        }
+
+        /* 📊 GRID LAYOUTS */
+        .grid {
+            display: grid;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        /* 📝 FORMS */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: var(--font-main);
+            transition: all 0.3s;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* 🏆 BADGES & TAGS */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-primary {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary-blue);
+        }
+
+        .badge-success {
+            background: rgba(34, 197, 94, 0.1);
+            color: #16a34a;
+        }
+
+        .badge-warning {
+            background: rgba(251, 191, 36, 0.1);
+            color: #d97706;
+        }
+
+        /* 🎓 DIPLOMA STYLE (з Canva) */
+        .diploma-container {
+            background: linear-gradient(135deg, #93c5fd 0%, #c7d2fe 100%);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .diploma-container::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 100px;
+            height: 100px;
+            background: var(--white);
+            opacity: 0.1;
+            border-radius: 50%;
+        }
+
+        .diploma-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .diploma-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .diploma-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        .diploma-body {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        /* 📱 MOBILE MENU */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-blue);
+        }
+
+        /* 🎨 DECORATIVE TRIANGLES (з дизайну Canva) */
+        .triangles-decoration {
+            position: fixed;
+            top: 0;
+            right: 20px;
+            display: flex;
+            gap: 5px;
+            z-index: 1;
+            opacity: 0.6;
+        }
+
+        .triangle {
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 25px solid var(--primary-blue);
+        }
+
+        /* 📱 RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                transition: left 0.3s;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 🎯 UTILITY CLASSES */
+        .text-center { text-align: center; }
+        .text-primary { color: var(--primary-blue); }
+        .mt-1 { margin-top: 0.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.5rem; }
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+        .py-1 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-2 { padding-top: 1rem; padding-bottom: 1rem; }
+        .py-3 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    </style>
+</head>
+<body>
+    <!-- Декоративні трикутники -->
+    <div class="triangles-decoration">
+        <div class="triangle"></div>
+        <div class="triangle"></div>
+        <div class="triangle"></div>
+        <div class="triangle"></div>
+        <div class="triangle"></div>
+    </div>
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="header">
+        <nav class="container">
+            <div class="nav">
+                <a href="/" class="logo">
+                    <div class="logo-icon">🎓</div>
+                    <span>AcademQuiz</span>
+                </a>
+
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                    ☰
+                </button>
+
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="/" class="nav-link active">Головна</a></li>
+                    <li><a href="/tests/" class="nav-link">Тести</a></li>
+                    <li><a href="/rooms/" class="nav-link">Кімнати</a></li>
+                    <li><a href="/results/" class="nav-link">Результати</a></li>
+                    <li><a href="/profile/" class="nav-link">Профіль</a></li>
+                    <li><a href="/logout/" class="btn btn-primary">Вихід</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        {% block content %}
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-badge">
+                    <span>🏆</span>
+                    <span>НТУ "Дніпровська політехніка"</span>
+                </div>
+                <h1 class="hero-title">AcademQuiz</h1>
+                <p class="hero-subtitle">
+                    Інтерактивна платформа для навчання академічної доброчесності
+                </p>
+                <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;">
+                    <a href="/tests/create/" class="btn btn-primary">
+                        ✨ Створити тест
+                    </a>
+                    <a href="/tests/" class="btn btn-secondary">
+                        📚 Пройти тест
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES GRID -->
+        <section class="container">
+            <div class="grid grid-3">
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3 class="card-title mb-2">Інтерактивні тести</h3>
+                    <p class="text-light">
+                        4 раунди по 12 питань з поступовим ускладненням та детальною аналітикою результатів
+                    </p>
+                    <div class="mt-2">
+                        <span class="badge badge-primary">48 питань</span>
+                        <span class="badge badge-success">Сертифікація</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">👥</div>
+                    <h3 class="card-title mb-2">Онлайн-кімнати</h3>
+                    <p class="text-light">
+                        Проходьте тести разом з одногрупниками в реальному часі з чатом та спільними результатами
+                    </p>
+                    <div class="mt-2">
+                        <span class="badge badge-primary">WebSocket</span>
+                        <span class="badge badge-warning">Real-time</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">🤖</div>
+                    <h3 class="card-title mb-2">ШІ-генерація</h3>
+                    <p class="text-light">
+                        Автоматичне створення унікальних тестів за темами з використанням OpenAI API
+                    </p>
+                    <div class="mt-2">
+                        <span class="badge badge-primary">OpenAI</span>
+                        <span class="badge badge-success">Автоматизація</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATS SECTION -->
+        <section class="container mt-3">
+            <div class="card">
+                <h2 class="text-center mb-3 text-primary">📊 Статистика платформи</h2>
+                <div class="grid grid-3">
+                    <div class="text-center">
+                        <div style="font-size: 3rem; font-weight: 700; color: var(--primary-blue);">1,247</div>
+                        <div class="text-light">Пройдено тестів</div>
+                    </div>
+                    <div class="text-center">
+                        <div style="font-size: 3rem; font-weight: 700; color: var(--primary-blue);">523</div>
+                        <div class="text-light">Активних студентів</div>
+                    </div>
+                    <div class="text-center">
+                        <div style="font-size: 3rem; font-weight: 700; color: var(--primary-blue);">89%</div>
+                        <div class="text-light">Успішність</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        {% endblock %}
+    </main>
+
+    <!-- FOOTER -->
+    <footer style="background: var(--white); margin-top: 4rem; padding: 2rem 0;">
+        <div class="container text-center">
+            <p class="text-light">
+                © 2024 НТУ "Дніпровська політехніка" | Академічна доброчесність
+            </p>
+            <p class="text-light mt-1">
+                Розроблено з ❤️ для студентів НТУ "ДП"
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        // Закриття меню при кліку поза ним
+        document.addEventListener('click', function(event) {
+            const nav = document.getElementById('navMenu');
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            
+            if (!nav.contains(event.target) && !toggle.contains(event.target)) {
+                nav.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

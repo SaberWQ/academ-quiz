@@ -1,0 +1,13 @@
+# Core Django
+asgiref==3.11.0
+Django==6.0
+sqlparse==0.5.5
+
+channels==4.0.0
+channels-redis==4.1.0
+daphne==4.0.0
+
+openai==1.12.0
+
+Pillow==12.0.0
+python-dateutil==2.8.2
